@@ -1,0 +1,304 @@
+/**
+ * Smart Hero Slider — Netflix-inspired hero theme
+ *
+ * Structure (mirrors frontend.php):
+ *   .shs-hero-section
+ *     .shs-swiper  (Swiper root)
+ *       .swiper-wrapper
+ *         .swiper-slide .shs-slide
+ *           .shs-backdrop  (background-image)
+ *             .shs-overlay  (gradient)
+ *             .shs-content
+ *               .shs-title
+ *               .shs-overview
+ *               .shs-meta  (.shs-rating  .shs-year)
+ *               .shs-cta
+ *       .shs-button-next / .shs-button-prev
+ *       .shs-pagination
+ */
+
+/* ============================================================
+   Box-model reset (scoped to this plugin)
+   ============================================================ */
+.shs-hero-section *,
+.shs-hero-section *::before,
+.shs-hero-section *::after {
+	box-sizing: border-box;
+}
+
+/* ============================================================
+   Section wrapper — breaks out of the theme container to fill
+   the full viewport width using the negative-margin technique.
+   overflow: hidden prevents the horizontal scrollbar that 100vw
+   can cause when a vertical scrollbar is present.
+   ============================================================ */
+.shs-hero-section {
+	background-color: #141414;
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	position: relative;
+	overflow: hidden;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ============================================================
+   Swiper root — pagination sits inside the hero, so no extra
+   bottom padding is needed here.
+   ============================================================ */
+.shs-swiper {
+	padding-bottom: 0 !important;
+}
+
+/* ============================================================
+   Individual slide — full-bleed hero height, no rounded corners
+   ============================================================ */
+.shs-slide {
+	height: 70vh;
+	min-height: 420px;
+	border-radius: 0;
+	overflow: hidden;
+	position: relative;
+}
+
+/* ============================================================
+   Backdrop (full-bleed background image)
+   ============================================================ */
+.shs-backdrop {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	transition: filter 0.3s ease;
+}
+
+/* Dim inactive slides when hovering the slider */
+.shs-swiper:hover .shs-slide .shs-backdrop {
+	filter: brightness(0.5);
+}
+
+.shs-swiper:hover .shs-slide:hover .shs-backdrop {
+	filter: brightness(1);
+}
+
+/* ============================================================
+   Gradient overlay — dark from the left (content panel) and
+   dark from the bottom (title legibility). Netflix hero style.
+   ============================================================ */
+.shs-overlay {
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(to right,  rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 50%, rgba(0, 0, 0, 0.05) 100%),
+		linear-gradient(to top,    rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.40) 35%, transparent 65%);
+}
+
+/* ============================================================
+   Content panel — anchored bottom-left so the right half of
+   the backdrop image remains visible (classic hero layout).
+   ============================================================ */
+.shs-content {
+	position: absolute;
+	bottom: 12%;
+	left: 5%;
+	right: 42%;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0;
+}
+
+/* ============================================================
+   Title — large cinematic type, scales with viewport
+   ============================================================ */
+.shs-title {
+	margin: 0;
+	font-size: clamp(1.6rem, 3vw, 3rem);
+	font-weight: 800;
+	color: #ffffff;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* ============================================================
+   Overview — more lines visible with the extra hero height
+   ============================================================ */
+.shs-overview {
+	margin: 0;
+	font-size: clamp(0.8rem, 1.1vw, 1rem);
+	color: rgba(255, 255, 255, 0.82);
+	line-height: 1.6;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	max-width: 520px;
+}
+
+/* ============================================================
+   Meta row — rating + year
+   ============================================================ */
+.shs-meta {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.shs-rating {
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: #f5c518;
+	letter-spacing: 0.01em;
+}
+
+.shs-year {
+	font-size: 0.85rem;
+	color: rgba(255, 255, 255, 0.55);
+}
+
+/* ============================================================
+   CTA button — Netflix red, larger for hero scale
+   ============================================================ */
+.shs-cta {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 12px 28px;
+	background-color: #e50914;
+	color: #ffffff;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border-radius: 4px;
+	align-self: flex-start;
+	transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.shs-cta:hover,
+.shs-cta:focus {
+	background-color: #ff0a16;
+	color: #ffffff;
+	text-decoration: none;
+	transform: translateY(-2px);
+	outline: none;
+}
+
+.shs-cta:active {
+	transform: translateY(0);
+}
+
+/* ============================================================
+   Navigation arrows — centered on the full hero height
+   ============================================================ */
+.shs-swiper .swiper-button-next,
+.shs-swiper .swiper-button-prev {
+	width: 48px;
+	height: 48px;
+	background-color: rgba(20, 20, 20, 0.65);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 50%;
+	color: #ffffff;
+	top: 50%;
+	transform: translateY(-50%);
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.shs-swiper .swiper-button-next::after,
+.shs-swiper .swiper-button-prev::after {
+	font-size: 14px;
+	font-weight: 900;
+}
+
+.shs-swiper .swiper-button-next:hover,
+.shs-swiper .swiper-button-prev:hover {
+	background-color: rgba(20, 20, 20, 0.92);
+	border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ============================================================
+   Pagination dots — pinned inside the hero near the bottom
+   ============================================================ */
+.shs-swiper .swiper-pagination {
+	bottom: 20px;
+}
+
+.shs-swiper .swiper-pagination-bullet {
+	background: rgba(255, 255, 255, 0.4);
+	opacity: 1;
+	transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.shs-swiper .swiper-pagination-bullet-active {
+	background: #e50914;
+	transform: scale(1.3);
+}
+
+/* ============================================================
+   Responsive — Tablet (768 px – 1023 px)
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.shs-slide {
+		min-height: 380px;
+	}
+
+	.shs-content {
+		right: 20%;
+		bottom: 10%;
+	}
+
+	.shs-overview {
+		-webkit-line-clamp: 3;
+	}
+}
+
+/* ============================================================
+   Responsive — Mobile (< 768 px)
+   ============================================================ */
+@media (max-width: 767px) {
+	.shs-slide {
+		min-height: 340px;
+	}
+
+	/* On mobile the content spans the full width — the backdrop
+	   is dark enough from the bottom gradient to stay readable. */
+	.shs-content {
+		bottom: 8%;
+		left: 5%;
+		right: 5%;
+	}
+
+	.shs-title {
+		font-size: 1.4rem;
+		-webkit-line-clamp: 2;
+	}
+
+	/* Show overview on mobile — the 70vh hero has enough room. */
+	.shs-overview {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		font-size: 0.78rem;
+	}
+
+	.shs-cta {
+		padding: 10px 22px;
+		font-size: 0.72rem;
+	}
+
+	.shs-swiper .swiper-button-next,
+	.shs-swiper .swiper-button-prev {
+		width: 36px;
+		height: 36px;
+	}
+
+	.shs-swiper .swiper-button-next::after,
+	.shs-swiper .swiper-button-prev::after {
+		font-size: 11px;
+	}
+}
